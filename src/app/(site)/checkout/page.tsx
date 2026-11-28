@@ -44,8 +44,8 @@ export default function CheckoutPage() {
       <div>
         <p className="kicker">Checkout</p>
         <h1 className="titulo-secao mt-2">Quase lá, <em className="texto-ouro">com carinho</em></h1>
-        <ol className="mt-6 flex gap-1">{ETAPAS.map((e, i) => <li key={e} className={cn('flex-1 border-t-2 pt-1 text-xs', i <= etapa ? 'border-ouro text-ouro' : 'border-areia text-marrom/40')}>{i + 1}. {e}</li>)}</ol>
-        <div className="moldura mt-6 p-6">
+        <ol className="mt-6 flex gap-1">{ETAPAS.map((e, i) => <li key={e} className={cn('flex-1 border-t-2 pt-1 text-xs transition-colors duration-500', i <= etapa ? 'border-ouro text-ouro' : 'border-areia text-marrom/40')}>{i + 1}. {e}</li>)}</ol>
+        <div key={etapa} className="moldura mt-6 p-6 animate-surgir">
           {etapa === 0 && (
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2"><label className="rotulo">Nome</label><input className="campo" value={d.nome} onChange={(e) => setD({ ...d, nome: e.target.value })} /></div>

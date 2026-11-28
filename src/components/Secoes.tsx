@@ -15,6 +15,7 @@ import { useAtelie } from '@/lib/store';
 import { InstagramEmbed } from './InstagramEmbed';
 import { FotoArranjo, Revelar } from './Foto';
 import { FOTOS } from '@/data/fotos';
+import { Contador } from './Movimento';
 
 const VIDEO = process.env.NEXT_PUBLIC_HERO_VIDEO_URL;
 
@@ -32,12 +33,14 @@ export function Hero() {
         <div className="animate-surgir">
           <p className="kicker">Alta floricultura · Rio de Janeiro</p>
           <h1 className="mt-6 font-serif text-[56px] font-light leading-[0.9] sm:text-[80px] xl:text-[96px]">
-            Flores que <br /><em className="texto-ouro font-light">guardam memórias</em>
+            <span className="linha"><span className="linha-in">Flores que</span></span>
+            <span className="linha"><span className="linha-in [animation-delay:.14s]"><em className="texto-ouro font-light">guardam</em></span></span>
+            <span className="linha"><span className="linha-in [animation-delay:.28s]"><em className="texto-ouro font-light">memórias</em></span></span>
           </h1>
           <FitaDourada className="-mt-1 h-8 w-[min(380px,80vw)] sm:h-10 sm:w-[440px]" />
           <p className="mt-7 max-w-lg text-[16px] leading-relaxed text-marrom/70">Buquês de noiva, igrejas e mesas assinadas, feitos à mão no ateliê com flores brasileiras da estação e sem espuma floral. Do primeiro rascunho ao último laço, quem cuida é o Rafael.</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/loja" className="btn-ouro !px-8 !py-3.5">Encomendar flores</Link>
+            <Link href="/loja" className="btn-ouro !px-8 !py-3.5">Encomendar flores <span className="seta" aria-hidden>→</span></Link>
             <Link href="/portfolio" className="btn-linha !py-3.5">Ver celebrações reais</Link>
           </div>
           <div className="mt-10 flex items-center gap-4 border-t border-ouro/20 pt-6">
@@ -55,6 +58,7 @@ export function Hero() {
 
         {/* janela em arco: foto/vídeo real do ateliê ou a arte do buquê assinatura */}
         <div className="relative mx-auto w-full max-w-[460px] animate-surgir [animation-delay:.15s]">
+          <div className="parallax" data-parallax="0.06">
           <div className="absolute -inset-4 rounded-t-[999px] rounded-b-[40px] border border-ouro/30" aria-hidden />
           <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[32px] p-[1.5px] shadow-suave">
             <div className="absolute -inset-1/2 animate-girar [background:conic-gradient(from_0deg,transparent_0%,#EED9A8_10%,transparent_25%,transparent_50%,#C9A35F_60%,transparent_75%)]" aria-hidden />
@@ -75,6 +79,7 @@ export function Hero() {
             <p className="texto-ouro font-serif text-3xl leading-none">0%</p>
             <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-marrom/60">espuma floral</p>
           </div>
+          </div>
         </div>
       </div>
       <div className="secao relative pb-12"><ConsulteData /></div>
@@ -90,7 +95,7 @@ export function Numeros() {
     <div className="secao relative grid grid-cols-2 gap-px overflow-hidden rounded-moldura border border-ouro/15 bg-ouro/10 md:grid-cols-4">
       {itens.map(([n, t]) => (
         <div key={t} className="bg-creme/90 px-6 py-7 text-center backdrop-blur">
-          <p className="texto-ouro font-serif text-5xl font-light">{n}</p>
+          <Contador valor={n} className="texto-ouro block font-serif text-5xl font-light tabular-nums" />
           <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-marrom/50">{t}</p>
         </div>
       ))}
@@ -145,7 +150,7 @@ export function PromessasEntrega() {
     <div className="mt-10 border-y border-ouro/15 bg-veu/30 backdrop-blur">
       <div className="secao grid grid-cols-2 gap-6 py-6 md:grid-cols-4">
         {itens.map((x) => (
-          <div key={x.t} className="flex items-center gap-3">
+          <div key={x.t} className="promessa flex items-center gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-champanhe/30 bg-gradient-to-br from-ouro/20 to-transparent text-champanhe shadow-brilho"><Icone nome={x.i} /></span>
             <div><p className="text-sm font-medium">{x.t}</p><p className="text-xs text-marrom/60">{x.d}</p></div>
           </div>
@@ -208,7 +213,7 @@ export function LojaGrid({ produtos = PRODUTOS }: { produtos?: Produto[] }) {
   const [sel, setSel] = useState<Produto | null>(null);
   return (
     <>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-rev="grade" data-rev-grupo>
         {produtos.map((p) => <ProductCard key={p.id} p={p} onPersonalizar={setSel} />)}
       </div>
       {produtos.length === 0 && <p className="py-16 text-center text-marrom/60">Nenhum arranjo com esses filtros. Que tal pedir um sob medida no <Link href="/orcamento" className="text-ouro underline">orçamento</Link>?</p>}

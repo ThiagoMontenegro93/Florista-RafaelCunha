@@ -3,10 +3,11 @@
 import { fotoProduto, formaProduto, type Produto } from '@/data/produtos';
 import { brl } from '@/lib/format';
 import { FotoArranjo } from './Foto';
+import { Icone } from './Ornamentos';
 
 export function ProductCard({ p, onPersonalizar }: { p: Produto; onPersonalizar: (p: Produto) => void }) {
   return (
-    <article className="group moldura flex flex-col overflow-hidden p-2.5 transition duration-500 hover:-translate-y-1.5 hover:shadow-brilho" id={p.id}>
+    <article className="group moldura cartao-vivo flex flex-col overflow-hidden p-2.5" id={p.id} data-tilt>
       <div className="relative">
         <FotoArranjo
           imagem={fotoProduto(p)}
@@ -36,7 +37,8 @@ export function ProductCard({ p, onPersonalizar }: { p: Produto; onPersonalizar:
         <p className="mt-2 line-clamp-2 text-sm text-marrom/60">{p.descricao}</p>
         <p className="mt-3 text-xs text-marrom/60">Confecção {p.prazo} · entrega a combinar</p>
         <span className="min-h-4 flex-1" />
-        <button className="btn-ouro w-full" onClick={() => onPersonalizar(p)}>Personalizar e Encomendar</button>
+        <button className="btn-ouro w-full" onClick={() => onPersonalizar(p)}>Personalizar e Encomendar <span className="seta" aria-hidden>→</span></button>
+        <p className="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-marrom/55"><Icone nome="cadeado" className="h-3.5 w-3.5" /> Pix ou cartão · foto antes da entrega</p>
       </div>
     </article>
   );

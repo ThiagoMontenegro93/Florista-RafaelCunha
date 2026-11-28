@@ -234,3 +234,106 @@
 
 /* Números alinhados na serifada (Cormorant usa algarismos antigos por padrão: "1" parece "I") */
 .font-serif, .texto-ouro, h1, h2, h3 { font-variant-numeric: lining-nums; }
+
+/* ───── Movimento e fluidez (components/Movimento.tsx, Confiar.tsx) ───── */
+:root { --suave: cubic-bezier(.2,.8,.2,1); --mola: cubic-bezier(.3,1.4,.5,1); }
+
+/* barra dourada de leitura */
+.barra-progresso { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 80; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--ouro-1), var(--ouro-2), var(--ouro-4)); box-shadow: 0 0 10px rgb(var(--brilho) / .7); }
+
+/* cabeçalho: recolhe a faixa de cima ao rolar e esconde ao descer (volta ao subir) */
+header.sticky { transition: transform .45s var(--suave); }
+header.sticky > div:first-child { display: grid; overflow: hidden; grid-template-rows: 1fr; transition: grid-template-rows .4s var(--suave), opacity .3s; }
+header.sticky > div:first-child > div { overflow: hidden; min-height: 0; }
+html[data-rolado] header.sticky > div:first-child { grid-template-rows: 0fr; opacity: 0; border-bottom-width: 0; }
+html[data-rolado] header.sticky > div:nth-child(2) { box-shadow: 0 12px 30px -24px rgb(var(--sombra) / var(--sombra-a)); }
+html[data-descendo]:not(:has(header nav.grid)) header.sticky { transform: translateY(-110%); }
+
+/* entrada de página */
+.entrar-pagina { animation: entrar-pagina .55s var(--suave) both; }
+@keyframes entrar-pagina { from { opacity: 0; } to { opacity: 1; } }
+
+/* título do topo: cada linha sobe por trás de uma máscara */
+.linha { display: block; overflow: hidden; padding: .14em 0 .1em; margin: -.14em 0 -.1em; }
+/* o h1 do Rosé & Azul pinta o degradê no próprio título: com as linhas animadas, cada linha pinta o seu */
+[data-tema='rose-azul'] h1:has(.linha) { background: none !important; color: rgb(var(--marrom)); animation: none; }
+.linha-in { display: inline-block; animation: linha-subir 1.1s var(--suave) both; }
+@keyframes linha-subir { from { transform: translateY(105%); } to { transform: none; } }
+[data-tema='rose-azul'] h1 .linha-in:not(:has(.texto-ouro)) {
+  background: linear-gradient(100deg, var(--perola-1) 0%, var(--perola-2) 30%, var(--perola-3) 48%, var(--perola-4) 62%, var(--perola-5) 100%);
+  background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: linha-subir 1.1s var(--suave) both, brilhar 12s linear infinite;
+}
+
+/* parallax suave (valor vem do rAF de rolagem) */
+.parallax { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+
+/* revelar ao rolar por atributo (só com JS; sem JS tudo aparece). Usa opacity + translate/scale,
+   deixando a propriedade transform livre para a inclinação dos cartões. */
+[data-rev], [data-rev-grupo] > * { --d: 0ms; transition: opacity .9s var(--suave) var(--d), translate .9s var(--suave) var(--d), scale .9s var(--suave) var(--d), transform .3s ease-out, box-shadow .5s, border-color .5s; }
+[data-rev-grupo] > * { --d: calc(min(var(--i, 0), 6) * 90ms); }
+.js [data-rev]:not(.rev-on):not([data-rev-grupo]) { opacity: 0; translate: 0 32px; }
+.js [data-rev='esq']:not(.rev-on) { translate: -36px 0; }
+.js [data-rev='dir']:not(.rev-on):not([data-rev-grupo]) { translate: 36px 0; }
+.js [data-rev='zoom']:not(.rev-on) { translate: 0 0; scale: .94; }
+.js [data-rev-grupo]:not(.rev-on) > * { opacity: 0; translate: 0 26px; }
+
+/* cartões que inclinam com o cursor e sobem */
+[data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+[data-tilt]:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); box-shadow: 0 0 40px -6px rgb(var(--brilho) / .45); }
+
+/* botões dourados: brilho que segue o cursor e seta que avança */
+.btn-ouro::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.55), transparent 60%); }
+.btn-ouro:hover::after { opacity: 1; }
+.seta { display: inline-block; transition: transform .35s var(--mola); }
+:is(.btn-ouro, a, button):hover > .seta { transform: translateX(4px); }
+
+/* promessas: ícone dá um pulinho ao passar */
+.promessa > span:first-child { transition: transform .5s var(--mola); }
+.promessa:hover > span:first-child { transform: translateY(-3px) rotate(-6deg); }
+
+/* como funciona: trilho dourado que se desenha ligando os passos */
+.caminho::before { content: ''; position: absolute; left: 4%; right: 4%; top: 3.1rem; height: 1px; z-index: 0; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, transparent, rgb(var(--ouro) / .7), rgb(var(--ouro) / .7), transparent); transition: transform 1.6s .3s var(--suave); }
+.caminho.rev-on::before { transform: scaleX(1); }
+@media (max-width: 767px) { .caminho::before { display: none; } }
+.passo .passo-icone { transition: transform .5s var(--mola), box-shadow .5s; }
+.passo:hover .passo-icone { transform: scale(1.08) rotate(-6deg); }
+
+/* dúvidas: abre com altura animada */
+.duvida summary::-webkit-details-marker { display: none; }
+.duvida-mais { transition: transform .4s var(--mola), background-color .3s; }
+.duvida[open] .duvida-mais { transform: rotate(45deg); background: rgb(var(--ouro) / .15); }
+.duvida-corpo { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--suave); }
+.duvida-corpo > * { overflow: hidden; min-height: 0; }
+.duvida[open] .duvida-corpo { grid-template-rows: 1fr; animation: duvida-abrir .45s var(--suave); }
+@keyframes duvida-abrir { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
+
+/* carrinho: gaveta desliza, itens chegam em sequência, o recém-adicionado brilha */
+.gaveta-fundo { animation: entrar-pagina .3s ease-out both; }
+.gaveta { animation: gaveta-entrar .5s var(--suave) both; }
+@keyframes gaveta-entrar { from { transform: translateX(100%); } to { transform: none; } }
+.item-gaveta { animation: surgir .5s var(--suave) both; }
+.item-gaveta.recem { animation: surgir .5s var(--suave) both, recem 1.8s .4s ease-out; }
+@keyframes recem { 0% { box-shadow: 0 0 0 0 rgb(var(--brilho) / .7); } 100% { box-shadow: 0 0 0 14px rgb(var(--brilho) / 0); } }
+@keyframes surgir { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* barra de compra no celular */
+.barra-compra { transform: translateY(140%); transition: transform .5s var(--suave); }
+.barra-compra.visivel { transform: none; }
+@media (max-width: 1023px) {
+  html[data-barra] a[aria-label='Falar com Rafael no WhatsApp'] { transform: translateY(-200px) scale(0); opacity: 0; pointer-events: none; }
+  a[aria-label='Falar com Rafael no WhatsApp'] { transition: transform .4s var(--suave), opacity .3s; }
+  html[data-barra] footer { padding-bottom: 5.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rev], [data-rev-grupo] > * { opacity: 1 !important; translate: none !important; scale: none !important; }
+  [data-tilt], [data-tilt]:hover { transform: none !important; }
+  .parallax { transform: none !important; }
+  .linha-in, .entrar-pagina, .gaveta, .gaveta-fundo, .item-gaveta { animation: none !important; }
+  .caminho::before { transform: scaleX(1); }
+  html[data-descendo] header.sticky { transform: none; }
+}
+@media print { [data-rev], [data-rev-grupo] > * { opacity: 1 !important; translate: none !important; scale: none !important; } .barra-progresso, .barra-compra { display: none !important; } }
