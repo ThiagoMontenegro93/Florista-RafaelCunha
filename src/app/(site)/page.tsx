@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Hero, BuscaInteligente, PortfolioGrid, LojaGrid, Confianca, Sobre, InstagramVivo } from '@/components/Secoes';
 import { Divisor } from '@/components/Ornamentos';
 import { ProcessoOficio } from '@/components/Oficio';
+import { ComoComprar } from '@/components/Confiar';
 import { PreVendaBanner, ServicosAtelie } from '@/components/Servicos';
 import { PRODUTOS } from '@/data/produtos';
 import { FlorTeaser } from './flores/FloresExplorer';
@@ -21,7 +22,7 @@ export default function Home() {
       </section>
 
       <section className="secao py-16">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4" data-rev>
           <div><p className="kicker">Portfólio real</p><h2 className="titulo-secao mt-2">Celebrações que <em className="texto-ouro">aconteceram</em></h2></div>
           <Link href="/portfolio" className="btn-linha">Ver todo o portfólio</Link>
         </div>
@@ -31,7 +32,7 @@ export default function Home() {
       <Divisor />
 
       <section className="secao py-16">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4" data-rev>
           <div>
             <p className="kicker">Loja de encomendas</p>
             <h2 className="titulo-secao mt-2">Escolha, personalize, <em className="texto-ouro">receba</em></h2>
@@ -42,6 +43,8 @@ export default function Home() {
         <LojaGrid produtos={destaques} />
       </section>
 
+      <ComoComprar />
+      <Divisor />
       <ProcessoOficio />
       <Divisor />
 
