@@ -349,7 +349,3 @@ html[data-descendo]:not(:has(header nav.grid)) header.sticky { transform: transl
 /* legibilidade: texto auxiliar pequeno dentro de cartões claros ficava abaixo de 4,5:1 (WCAG AA) */
 html:not([data-tema='onix']) :is(.moldura, .card-admin, [class~="bg-vidro"], [class*="bg-vidro/"], [class~="bg-creme"], aside, [role="dialog"]) :is(.text-marrom\/40, .text-marrom\/50, .text-marrom\/55, .text-marrom\/60, .text-marrom\/65) { color: rgb(var(--marrom) / .8); }
 html:not([data-tema='onix']) .campo::placeholder { color: rgb(var(--marrom) / .45); }
-
-/* no celular, a barra de compra já tem WhatsApp: o botão flutuante sai de cena para não duplicar nem cobrir a barra */
-.whats-flutuante { transition: opacity .35s var(--suave, ease), transform .35s var(--suave, ease); }
-@media (max-width: 1023px) { html[data-barra] .whats-flutuante { opacity: 0; transform: scale(.6) translateY(12px); pointer-events: none; } }
