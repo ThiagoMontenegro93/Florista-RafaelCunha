@@ -7,11 +7,13 @@ import { STATS_PROSPECCAO, ASSINANTES } from '@/data/prospeccao';
 import { DATAS_BLOQUEADAS, PRODUTOS } from '@/data/produtos';
 import { brl } from '@/lib/format';
 import { proximoAniversario } from '@/lib/store';
+import { useHoje } from '@/lib/useHoje';
 import { PRE_VENDAS, vagasPreVenda } from '@/data/servicos';
 
 export default function Dashboard() {
   const { pedidos, lembretes, indicacoes, parceiros, contratos, avaliacoes, propostas, capacidades, vendidos } = useAtelie();
-  const aniv30 = lembretes.filter((l) => proximoAniversario(l.dataCasamento).dias <= 30).length;
+  const hoje = useHoje();
+  const aniv30 = hoje ? lembretes.filter((l) => proximoAniversario(l.dataCasamento, hoje).dias <= 30).length : 0;
   const comissoes = indicacoes.filter((i) => !i.pago).reduce((s, i) => s + i.valor * (parceiros.find((p) => p.codigo === i.parceiro)?.comissao ?? 0.1), 0);
   const mrrCorp = contratos.filter((c) => c.status === 'Ativo').reduce((s, c) => s + c.mensal, 0);
   const pv = PRE_VENDAS[0];

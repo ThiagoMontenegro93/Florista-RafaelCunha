@@ -120,7 +120,7 @@ export function ConsulteData() {
       </div>
       <div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1.2fr_1fr_auto] xl:items-end">
-          <div><label className="rotulo" htmlFor="cd-nome">Nome</label><input id="cd-nome" required className="campo" value={f.nome} onChange={(e) => setF({ ...f, nome: e.target.value })} placeholder="Como podemos te chamar?" /></div>
+          <div><label className="rotulo" htmlFor="cd-nome">Nome</label><input id="cd-nome" required className="campo" value={f.nome} onChange={(e) => setF({ ...f, nome: e.target.value })} placeholder="Seu nome" /></div>
           <div><label className="rotulo" htmlFor="cd-data">Data do evento</label><input id="cd-data" type="date" required className="campo" value={f.data} onChange={(e) => setF({ ...f, data: e.target.value })} /></div>
           <div><label className="rotulo" htmlFor="cd-local">Local</label>
             <select id="cd-local" className="campo" value={f.local} onChange={(e) => setF({ ...f, local: e.target.value })}><option>Casa e Capela Santa Ignêz</option><option>Solar Real</option><option>Outro no RJ</option></select></div>
@@ -168,12 +168,12 @@ export function BuscaInteligente({ compacta = false }: { compacta?: boolean }) {
   const ir = () => router.push(`/loja?ocasiao=${encodeURIComponent(o)}&paleta=${encodeURIComponent(p)}&max=${max}`);
   return (
     <div className={cn('moldura grid gap-4 p-5 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end', compacta && 'shadow-none')}>
-      <div><label className="rotulo">Ocasião</label>
-        <select className="campo" value={o} onChange={(e) => setO(e.target.value)}><option value="">Todas</option>{['Namorados', 'Noiva', 'Centro Mesa', 'Casamento', 'Igreja', 'Aniversário'].map((x) => <option key={x}>{x}</option>)}</select></div>
-      <div><label className="rotulo">Paleta</label>
-        <select className="campo" value={p} onChange={(e) => setP(e.target.value)}><option value="">Todas</option>{PALETAS.map((x) => <option key={x.nome}>{x.nome}</option>)}</select></div>
-      <div><label className="rotulo">Orçamento até R$ {max}</label>
-        <input type="range" min={150} max={3000} step={50} value={max} onChange={(e) => setMax(+e.target.value)} className="w-full accent-ouro" /></div>
+      <div><label className="rotulo" htmlFor="bf-ocasiao">Ocasião</label>
+        <select id="bf-ocasiao" className="campo" value={o} onChange={(e) => setO(e.target.value)}><option value="">Todas</option>{['Namorados', 'Noiva', 'Centro Mesa', 'Casamento', 'Igreja', 'Aniversário'].map((x) => <option key={x}>{x}</option>)}</select></div>
+      <div><label className="rotulo" htmlFor="bf-paleta">Paleta</label>
+        <select id="bf-paleta" className="campo" value={p} onChange={(e) => setP(e.target.value)}><option value="">Todas</option>{PALETAS.map((x) => <option key={x.nome}>{x.nome}</option>)}</select></div>
+      <div><label className="rotulo" htmlFor="bf-orcamento">Orçamento até R$ {max.toLocaleString('pt-BR')}</label>
+        <input id="bf-orcamento" type="range" min={150} max={3000} step={50} value={max} onChange={(e) => setMax(+e.target.value)} className="faixa w-full" style={{ '--pct': `${((max - 150) / (3000 - 150)) * 100}%` } as React.CSSProperties} /></div>
       <button className="btn-ouro" onClick={ir}>Encontrar flores</button>
     </div>
   );

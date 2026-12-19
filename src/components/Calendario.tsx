@@ -1,16 +1,21 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { DATAS_BLOQUEADAS } from '@/data/produtos';
 import { cn } from '@/lib/format';
+import { useHoje } from '@/lib/useHoje';
 
 const DIAS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 /** Calendário com datas bloqueadas pela agenda de confecção. */
 export function Calendario({ valor, onChange, minDias = 1, extrasBloqueados = [], diasSemana, semBloqueioAgenda = false }: { valor?: string; onChange: (d: string) => void; minDias?: number; extrasBloqueados?: string[]; diasSemana?: number[]; semBloqueioAgenda?: boolean }) {
-  const hoje = new Date();
-  const [mes, setMes] = useState(() => (valor ? new Date(valor + 'T12:00') : new Date(hoje.getFullYear(), hoje.getMonth(), 1)));
+  const hoje = useHoje();
+  const [mesEscolhido, setMes] = useState<Date | null>(() => (valor ? new Date(valor + 'T12:00') : null));
+  // sem data escolhida, abre no mês atual (do navegador, não do build)
+  useEffect(() => { if (hoje && !mesEscolhido) setMes(new Date(hoje.getFullYear(), hoje.getMonth(), 1)); }, [hoje, mesEscolhido]);
+  if (!hoje || !mesEscolhido) return <div className="h-[318px] animate-pulse rounded-2xl border border-areia bg-vidro" aria-busy="true" aria-label="Carregando calendário" />;
+  const mes = mesEscolhido;
   const inicio = new Date(mes.getFullYear(), mes.getMonth(), 1);
   const diasNoMes = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
   const min = new Date(hoje); min.setDate(min.getDate() + minDias); min.setHours(0, 0, 0, 0);
