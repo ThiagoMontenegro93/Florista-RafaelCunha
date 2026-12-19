@@ -1,13 +1,15 @@
 'use client';
 
 import { useAtelie, proximoAniversario } from '@/lib/store';
+import { useHoje } from '@/lib/useHoje';
 import { Kpi, Titulo, Aviso } from '@/components/admin/ui';
 import { dataBR } from '@/data/servicos';
 import { cn, SITE_URL, waLink } from '@/lib/format';
 
 export default function AdminMemorias() {
   const { lembretes } = useAtelie();
-  const lista = lembretes.map((l) => ({ ...l, prox: proximoAniversario(l.dataCasamento) })).sort((a, b) => a.prox.dias - b.prox.dias);
+  const hoje = useHoje();
+  const lista = hoje ? lembretes.map((l) => ({ ...l, prox: proximoAniversario(l.dataCasamento, hoje) })).sort((a, b) => a.prox.dias - b.prox.dias) : [];
   const em30 = lista.filter((l) => l.prox.dias <= 30);
   return (
     <>

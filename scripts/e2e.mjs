@@ -4,8 +4,10 @@ import { chromium } from 'playwright';
 const base = process.env.BASE ?? 'http://localhost:3000';
 const S = process.env.SHOTS ?? 'telas-teste/';
 mkdirSync(S, { recursive: true });
-const b = await chromium.launch();
+const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+// Os fluxos usam datas fixas de out/2026 (agenda, pré-venda, consultoria): o relógio do navegador fica nessa semana.
+await ctx.clock.install({ time: new Date(process.env.E2E_DATA ?? '2026-10-17T12:00:00-03:00') });
 await ctx.addInitScript(() => { try { localStorage.setItem('popup-10', '1'); } catch {} window.__print = 0; window.print = () => { window.__print++; }; });
 const p = await ctx.newPage();
 const errs = [];
@@ -35,7 +37,7 @@ async function checkout({ nome, whats = '21988887777', casamento, pag = 'Pix' })
 
 // ── 4. Consultoria ──
 await go('/consultoria');
-await calDia(p.locator('.moldura').last());
+await calDia(p.locator('main .moldura').last());
 await p.getByRole('button', { name: '10:00' }).click();
 await shot('consultoria', false);
 await p.getByRole('button', { name: /Reservar consultoria/ }).click();

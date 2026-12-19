@@ -2,7 +2,14 @@ import { NextResponse } from 'next/server';
 
 // Hunter Google Maps — Places API (New) oficial. Scraping direto do Maps viola os Termos de Uso.
 export async function POST(req: Request) {
-  const { textQuery, lat = -22.9068, lng = -43.1729, raioKm = 15, limite = 20 } = await req.json();
+  const corpo = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+  const num = (v: unknown, padrao: number, min: number, max: number) => { const n = Number(v ?? padrao); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : padrao; };
+  const textQuery = typeof corpo?.textQuery === 'string' ? corpo.textQuery.trim().slice(0, 200) : '';
+  if (!textQuery) return NextResponse.json({ erro: 'Informe o que buscar' }, { status: 400 });
+  const lat = num(corpo?.lat, -22.9068, -90, 90);
+  const lng = num(corpo?.lng, -43.1729, -180, 180);
+  const raioKm = num(corpo?.raioKm, 15, 1, 50);
+  const limite = num(corpo?.limite, 20, 1, 20);
   const key = process.env.GOOGLE_PLACES_API_KEY;
   if (!key || key.includes('AQUI')) {
     return NextResponse.json({ mock: true, places: MOCK.map((p) => ({ ...p, displayName: { text: p.displayName.text } })) });
@@ -18,8 +25,10 @@ export async function POST(req: Request) {
       textQuery, languageCode: 'pt-BR', pageSize: Math.min(limite, 20),
       locationBias: { circle: { center: { latitude: lat, longitude: lng }, radius: Math.min(raioKm, 50) * 1000 } },
     }),
-  });
-  const j = await r.json();
+    signal: AbortSignal.timeout(10000),
+  }).catch(() => null);
+  if (!r) return NextResponse.json({ mock: false, places: [], erro: 'Google Places não respondeu' }, { status: 502 });
+  const j = await r.json().catch(() => ({}));
   return NextResponse.json({ mock: false, places: j.places ?? [], erro: j.error?.message }, { status: r.ok ? 200 : r.status });
 }
 
