@@ -23,7 +23,8 @@ type Props = {
  */
 export function FotoArranjo({ imagem, alt, seed, flores, paleta, forma, fundo, className, prioridade }: Props) {
   const [erro, setErro] = useState(false);
-  const [carregou, setCarregou] = useState(false);
+  // A foto do topo já aparece no HTML, sem esperar o JS (melhora o LCP).
+  const [carregou, setCarregou] = useState(!!prioridade);
   const img = useRef<HTMLImageElement>(null);
   // a foto pode terminar de carregar antes da hidratação (cache): confere no mount
   useEffect(() => { if (img.current?.complete && img.current.naturalWidth) setCarregou(true); }, [imagem]);
@@ -37,6 +38,8 @@ export function FotoArranjo({ imagem, alt, seed, flores, paleta, forma, fundo, c
           src={imagem}
           alt={alt}
           loading={prioridade ? 'eager' : 'lazy'}
+          // React 18 não conhece fetchPriority em camelCase; o atributo minúsculo chega ao HTML
+          {...(prioridade ? { fetchpriority: 'high' } : {})}
           decoding="async"
           onLoad={() => setCarregou(true)}
           onError={() => setErro(true)}
