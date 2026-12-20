@@ -22,7 +22,7 @@ export default function CuidadosPage({ params }: { params: { id: string } }) {
         <h1 className="titulo-secao mt-2">{p.nome}</h1>
       </div>
       <div className="moldura relative mx-auto aspect-[9/16] max-w-xs overflow-hidden p-2">
-        <FotoArranjo imagem={fotoProduto(p)} alt={p.nome} seed={p.id} flores={p.flores} paleta={p.paletas[0]} forma={formaProduto(p)} fundo={p.gradiente} className="h-full w-full rounded-[22px]" />
+        <FotoArranjo imagem={fotoProduto(p)} sizes="(max-width: 640px) 64vw, (max-width: 768px) 100vw, 50vw" alt={p.nome} seed={p.id} flores={p.flores} paleta={p.paletas[0]} forma={formaProduto(p)} fundo={p.gradiente} className="h-full w-full rounded-[22px]" />
         <div className="absolute inset-2 flex flex-col items-center justify-end gap-2 rounded-[22px] bg-gradient-to-t from-black/70 via-black/10 to-transparent p-6 text-center text-white">
           <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/70 bg-white/15 text-xl backdrop-blur" aria-hidden>▶</span>
           <p className="font-serif text-2xl">Vídeo de 30s</p>

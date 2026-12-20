@@ -66,7 +66,7 @@ export function Hero() {
               {VIDEO ? (
                 <video src={VIDEO} autoPlay muted loop playsInline className="h-full w-full object-cover" aria-label="Rafael decorando a Casa e Capela Santa Ignêz" />
               ) : (
-                <FotoArranjo imagem={FOTOS.hero} prioridade alt="Buquê assinatura do ateliê: lírios amarelos, hortênsias azuis e eucalipto" seed="hero-assinatura" flores={['hortensia-azul', 'lirio-amarelo', 'rosa', 'eucalipto']} paleta="Amarelo+Azul assinatura" forma="buque" fundo={['#FFF8EE', '#F1DDC4']} className="h-full w-full" />
+                <FotoArranjo imagem={FOTOS.hero} prioridade sizes="(max-width: 520px) 64vw, 460px" alt="Buquê assinatura do ateliê: lírios amarelos, hortênsias azuis e eucalipto" seed="hero-assinatura" flores={['hortensia-azul', 'lirio-amarelo', 'rosa', 'eucalipto']} paleta="Amarelo+Azul assinatura" forma="buque" fundo={['#FFF8EE', '#F1DDC4']} className="h-full w-full" />
               )}
             </div>
           </div>
@@ -187,7 +187,7 @@ export function PortfolioGrid({ limite }: { limite?: number }) {
         return (
           <Revelar as="article" key={p.id} atraso={(i % 2) * 120} className={cn('group', i % 2 === 1 && 'md:mt-24')}>
             <div className="moldura relative overflow-hidden p-2.5">
-              <FotoArranjo imagem={foto} alt={`${p.titulo} — ${p.local}`} seed={p.id} flores={p.flores} paleta={p.paleta} forma={p.forma} fundo={p.gradiente as [string, string]} className="aspect-[4/5] rounded-[26px]" />
+              <FotoArranjo imagem={foto} sizes="(max-width: 640px) 64vw, (max-width: 768px) 100vw, 50vw" alt={`${p.titulo} — ${p.local}`} seed={p.id} flores={p.flores} paleta={p.paleta} forma={p.forma} fundo={p.gradiente as [string, string]} className="aspect-[4/5] rounded-[26px]" />
               <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-b-[26px] bg-gradient-to-t from-overlay/60 via-overlay/15 to-transparent p-6 pt-20 text-white">
                 <p className="text-[10px] uppercase tracking-[0.35em] text-white/85">{p.tipo} · {p.data}</p>
                 <p className="mt-1 font-serif text-2xl text-white">{p.local}</p>

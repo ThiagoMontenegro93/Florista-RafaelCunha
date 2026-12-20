@@ -24,7 +24,7 @@ function CardPlano({ p, onEscolher, ciclo }: { p: Plano; onEscolher?: (ciclo: nu
     <article className={cn('group moldura relative flex flex-col p-8 transition duration-500 hover:-translate-y-1', p.destaque && 'shadow-brilho ring-1 ring-champanhe/60 ring-offset-4 ring-offset-creme lg:scale-[1.03]')}>
       {p.destaque && <span className="etiqueta absolute -top-3 left-1/2 -translate-x-1/2 !bg-ouro !text-tinta">Best</span>}
       {ARTE_PLANO[p.id] ? (
-        <FotoArranjo imagem={FOTOS[`plano-${p.id}`]} alt={`Plano ${p.nome}`} seed={'plano-' + p.id} {...ARTE_PLANO[p.id]} className="group -mx-4 -mt-4 mb-2 aspect-[16/10] rounded-[24px]" />
+        <FotoArranjo imagem={FOTOS[`plano-${p.id}`]} sizes="(max-width: 640px) 64vw, (max-width: 768px) 100vw, 33vw" alt={`Plano ${p.nome}`} seed={'plano-' + p.id} {...ARTE_PLANO[p.id]} className="group -mx-4 -mt-4 mb-2 aspect-[16/10] rounded-[24px]" />
       ) : <span className="text-4xl">{p.emoji}</span>}
       <h3 className={cn("mt-2 text-5xl font-light", p.destaque && "texto-ouro")}>{p.nome}</h3>
       <p className="text-sm text-marrom/60">{p.publico}</p>

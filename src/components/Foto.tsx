@@ -3,6 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArteArranjo, type Forma } from './Arte';
 import { cn } from '@/lib/format';
+import { LARGURA_FOTO } from '@/data/fotosVariantes';
+
+/** srcset com as versões menores geradas por scripts/fotos-menores.py (só fotos locais). */
+function srcsetDe(src: string) {
+  const w = LARGURA_FOTO[src];
+  if (!w) return undefined;
+  const base = src.slice(0, -'.webp'.length);
+  return [...[480, 768].filter((l) => l < w).map((l) => `${base}-${l}.webp ${l}w`), `${src} ${w}w`].join(', ');
+}
 
 type Props = {
   imagem?: string;
@@ -15,13 +24,19 @@ type Props = {
   className?: string;
   /** carrega antes (imagem acima da dobra) */
   prioridade?: boolean;
+  /**
+   * Largura exibida, para o navegador escolher a versão certa (padrão: cartão em grade).
+   * No celular usamos ~64vw de propósito: em telas 2x e 3x o navegador fica com a versão de 768 px
+   * (nítida, ~2x de densidade) em vez da foto cheia.
+   */
+  sizes?: string;
 };
 
 /**
  * Foto do arranjo com zoom lento no hover. Sem foto cadastrada (ou se a foto falhar),
  * mostra a arte botânica com as mesmas flores e paleta.
  */
-export function FotoArranjo({ imagem, alt, seed, flores, paleta, forma, fundo, className, prioridade }: Props) {
+export function FotoArranjo({ imagem, alt, seed, flores, paleta, forma, fundo, className, prioridade, sizes = '(max-width: 640px) 64vw, (max-width: 1024px) 46vw, 380px' }: Props) {
   const [erro, setErro] = useState(false);
   // A foto do topo já aparece no HTML, sem esperar o JS (melhora o LCP).
   const [carregou, setCarregou] = useState(!!prioridade);
@@ -36,6 +51,8 @@ export function FotoArranjo({ imagem, alt, seed, flores, paleta, forma, fundo, c
         <img
           ref={img}
           src={imagem}
+          srcSet={srcsetDe(imagem)}
+          sizes={sizes}
           alt={alt}
           loading={prioridade ? 'eager' : 'lazy'}
           // React 18 não conhece fetchPriority em camelCase; o atributo minúsculo chega ao HTML

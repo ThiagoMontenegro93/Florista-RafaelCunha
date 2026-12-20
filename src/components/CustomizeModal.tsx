@@ -48,7 +48,7 @@ export function CustomizeModal({ produto, onClose }: { produto: Produto; onClose
         <div className="border-b border-areia p-6 pb-4">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-4">
-              <FotoArranjo imagem={fotoProduto(produto)} alt={produto.nome} seed={produto.id} flores={produto.flores} paleta={paleta} forma={formaProduto(produto)} fundo={produto.gradiente} className="h-24 w-20 shrink-0 rounded-2xl border border-ouro/40" />
+              <FotoArranjo imagem={fotoProduto(produto)} sizes="(max-width: 640px) 64vw, (max-width: 768px) 100vw, 50vw" alt={produto.nome} seed={produto.id} flores={produto.flores} paleta={paleta} forma={formaProduto(produto)} fundo={produto.gradiente} className="h-24 w-20 shrink-0 rounded-2xl border border-ouro/40" />
               <div>
                 <p className="kicker">Personalizar</p>
                 <h3 className="text-3xl leading-tight">{produto.nome}</h3>
