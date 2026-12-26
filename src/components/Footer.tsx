@@ -39,7 +39,7 @@ export function Footer() {
             <Link href="/simulador">Simulador de casamento</Link><Link href="/consultoria">Consultoria de noivas</Link>
             <Link href="/preservacao">Preservação do buquê</Link><Link href="/workshops">Workshops</Link>
             <Link href="/corporativo">Plano corporativo</Link><Link href="/parceiros">Seja parceiro</Link>
-            <Link href="/rio-de-janeiro/igrejas">Igrejas no Rio</Link><Link href="/niteroi/casas-de-festa">Casas de festa Niterói</Link>
+            <Link href="/casamento-na-igreja">Igrejas no Rio</Link><Link href="/niteroi/casas-de-festa">Casas de festa Niterói</Link>
           </div>
         </div>
         <div>
