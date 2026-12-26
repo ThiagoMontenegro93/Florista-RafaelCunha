@@ -12,6 +12,7 @@ import { SERVICOS } from '@/data/servicos';
 const NAV = [
   { href: '/', label: 'Início' },
   { href: '/portfolio', label: 'Portfólio' },
+  { href: '/casamento-na-igreja', label: 'Igrejas' },
   { href: '/flores', label: 'Flores do Brasil' },
   { href: '/loja', label: 'Loja' },
   { href: '/assinaturas', label: 'Assinaturas' },
