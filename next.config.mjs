@@ -9,10 +9,12 @@ const seguranca = [
 
 const nextConfig = {
   poweredByHeader: false,
-  images: { remotePatterns: [{ protocol: 'https', hostname: 'res.cloudinary.com' }, { protocol: 'https', hostname: '**.cdninstagram.com' }] },
+  images: { formats: ['image/avif', 'image/webp'], remotePatterns: [{ protocol: 'https', hostname: 'res.cloudinary.com' }, { protocol: 'https', hostname: '**.cdninstagram.com' }] },
   async headers() {
     return [
       { source: '/:path*', headers: seguranca },
+      // Fotos de public/fotos não têm hash no nome: cache de 1 dia e revalidação em segundo plano.
+      { source: '/fotos/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
       // O painel nunca deve ser indexado nem guardado em cache compartilhado.
       { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] },
     ];

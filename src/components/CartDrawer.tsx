@@ -71,7 +71,7 @@ export function CartDrawer() {
 export function Miniatura({ produtoId, emoji, paleta, className = 'h-16 w-14' }: { produtoId?: string; emoji: string; paleta?: string; className?: string }) {
   const p = PRODUTOS.find((x) => x.id === produtoId);
   if (!p) return <div className={`flex ${className} shrink-0 items-center justify-center rounded-xl border border-ouro/50 bg-blush text-2xl`}>{emoji}</div>;
-  return <FotoArranjo imagem={fotoProduto(p)} alt={p.nome} seed={p.id} flores={p.flores} paleta={paleta || p.paletas[0]} forma={formaProduto(p)} fundo={p.gradiente} className={`${className} shrink-0 rounded-xl border border-ouro/40`} />;
+  return <FotoArranjo imagem={fotoProduto(p)} sizes="96px" alt={p.nome} seed={p.id} flores={p.flores} paleta={paleta || p.paletas[0]} forma={formaProduto(p)} fundo={p.gradiente} className={`${className} shrink-0 rounded-xl border border-ouro/40`} />;
 }
 
 /** Onde a pessoa está no caminho da compra: dá segurança de que falta pouco. */

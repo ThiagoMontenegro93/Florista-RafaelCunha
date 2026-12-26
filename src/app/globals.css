@@ -75,6 +75,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     @apply bg-creme font-sans font-light text-marrom antialiased;
     background-image:
@@ -90,6 +91,15 @@
   h1, h2, h3 { @apply font-serif font-light text-marrom; letter-spacing: -0.015em; }
   ::selection { background: rgb(var(--ouro)); color: rgb(var(--tinta)); }
   :focus-visible { outline: 1px solid rgb(var(--champanhe)); outline-offset: 3px; }
+  /* anel de foco refinado (ouro + halo suave) para elementos interativos */
+  :is(a, button, [role='button'], summary, input, select, textarea):focus-visible {
+    outline: 2px solid rgb(var(--ouro)); outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgb(var(--ouro) / .18);
+  }
+  :is(input, select, textarea):focus-visible { outline-offset: 1px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: rgb(var(--creme)); }
   ::-webkit-scrollbar-thumb { background: linear-gradient(var(--ouro-2), var(--ouro-1)); border-radius: 10px; border: 2px solid rgb(var(--creme)); }
